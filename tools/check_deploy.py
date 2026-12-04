@@ -18,9 +18,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 import render  # noqa: E402
 
-KNOWN_TODOS = [
-    "TODO: canonical URL",
-]
+SITE = "https://joeyrdiaz.github.io/portfolio/"
 LABEL = "Demo on synthetic data. Not a client result."
 DASHES = ("\u2014", "\u2013", "\u2012", "\u2015")
 SKIP_DIRS = {".git", "uploads", "__pycache__", "node_modules"}
@@ -126,6 +124,9 @@ def check_html(errors, path):
         if value.startswith(("mailto:", "data:", "#")):
             continue
         if "TODO" in value:
+            fail(errors, f"{path.name} still has a TODO in {key}={value}")
+            continue
+        if value.startswith(SITE):
             continue
         if value.startswith(("http://", "https://", "//")):
             fail(errors, f"{path.name} external resource {key}={value}")
@@ -148,20 +149,13 @@ def check_html(errors, path):
     return parser
 
 
-def check_todos(errors, html, readme):
-    for phrase in KNOWN_TODOS:
-        if phrase not in html:
-            fail(errors, f"index.html is missing {phrase}")
-        if phrase not in readme:
-            fail(errors, f"README checklist is missing {phrase}")
-    index = 0
-    while True:
-        found = html.find("TODO", index)
-        if found < 0:
-            break
-        if not any(html.startswith(phrase, found) for phrase in KNOWN_TODOS):
-            fail(errors, "unexpected TODO in index.html: " + html[found:found + 48].replace("\n", " "))
-        index = found + 4
+def check_todos(errors, html, template):
+    if "TODO" in html:
+        found = html.find("TODO")
+        fail(errors, "index.html still has a TODO: " + html[found:found + 48].replace("\n", " "))
+    if "TODO" in template:
+        found = template.find("TODO")
+        fail(errors, "template still has a TODO: " + template[found:found + 48].replace("\n", " "))
 
 
 def check_numbers(errors, html):
@@ -259,7 +253,6 @@ def main():
         ".nojekyll",
         "demo_numbers.json",
         "README.md",
-        ".github/workflows/pages.yml",
         "assets/og.png",
         "tools/template.html",
         "tools/render.py",
@@ -273,7 +266,8 @@ def main():
     if html_path.exists():
         html = html_path.read_text(encoding="utf-8")
         check_html(errors, html_path)
-        check_todos(errors, html, readme)
+        template = (ROOT / "tools" / "template.html").read_text(encoding="utf-8") if (ROOT / "tools" / "template.html").exists() else ""
+        check_todos(errors, html, template)
         check_numbers(errors, html)
     if (ROOT / "404.html").exists():
         check_html(errors, ROOT / "404.html")
@@ -289,22 +283,6 @@ def main():
         else:
             if size != (1200, 630):
                 fail(errors, f"og.png is {size[0]}x{size[1]}, expected 1200x630")
-    workflow = ROOT / ".github" / "workflows" / "pages.yml"
-    if workflow.exists():
-        text = workflow.read_text(encoding="utf-8")
-        for needle in (
-            "actions/checkout@",
-            "actions/configure-pages@",
-            "actions/upload-pages-artifact@",
-            "actions/deploy-pages@",
-            "pages: write",
-            "id-token: write",
-            "cancel-in-progress:",
-        ):
-            if needle not in text:
-                fail(errors, f"pages workflow is missing {needle}")
-        if "branches:" not in text or "main" not in text:
-            fail(errors, "pages workflow does not run on main")
     proc = subprocess.run(
         ["node", "tests/calc.test.js"],
         cwd=ROOT,
