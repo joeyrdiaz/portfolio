@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Joey Diaz | Resume</title>
+<meta name="description" content="One page resume for Joey Diaz, Data Scientist in Austin TX.">
+<link rel="canonical" href="https://joeyrdiaz.github.io/portfolio/resume.html">
+<meta name="robots" content="index, follow">
+<style>
+  :root {
+    --fg: #111316;
+    --muted: #50575f;
+    --line: #d8dce1;
+    --accent: #c2410c;
+    --font: "Source Serif 4", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --sans: "Avenir Next", "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    color: var(--fg);
+    font: 10.5pt/1.35 var(--sans);
+    background: #fff;
+  }
+  .page {
+    max-width: 8.5in;
+    margin: 0 auto;
+    padding: 0.55in 0.65in;
+  }
+  h1 {
+    margin: 0;
+    font: 700 22pt/1.05 var(--font);
+    letter-spacing: -0.03em;
+  }
+  .headline {
+    margin: 4px 0 6px;
+    font: 650 11pt/1.2 var(--sans);
+    color: var(--accent);
+  }
+  .contact {
+    margin: 0 0 14px;
+    color: var(--muted);
+    font-size: 9.5pt;
+  }
+  .contact a { color: inherit; text-decoration: none; }
+  h2 {
+    margin: 12px 0 6px;
+    padding-bottom: 3px;
+    border-bottom: 1px solid var(--line);
+    font: 700 9.5pt/1.2 var(--sans);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  p { margin: 0 0 8px; }
+  .summary { max-width: 95ch; }
+  .skills { margin: 0; padding: 0; list-style: none; }
+  .skills li { margin: 0 0 3px; }
+  .skills b { font-weight: 650; }
+  .job { margin: 0 0 10px; }
+  .job-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 16px;
+    font-weight: 650;
+  }
+  .job-sub {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 16px;
+    color: var(--muted);
+    font-size: 9.5pt;
+    margin-bottom: 3px;
+  }
+  ul { margin: 3px 0 0; padding-left: 1.1em; }
+  li { margin: 0 0 3px; }
+  .edu .job-head { font-weight: 650; }
+  .site-nav {
+    display: flex;
+    gap: 12px;
+    margin: 0 0 18px;
+    font-size: 10pt;
+  }
+  .site-nav a { color: var(--accent); }
+  @media print {
+    .site-nav { display: none; }
+    .page { padding: 0.45in 0.55in; }
+    a { color: inherit; text-decoration: none; }
+  }
+  @page { margin: 0.45in; size: letter; }
+</style>
+</head>
+<body>
+  <div class="page">
+    <nav class="site-nav" aria-label="Site">
+      <a href="index.html">Portfolio</a>
+      <a href="https://github.com/joeyrdiaz">GitHub</a>
+    </nav>
+
+    <h1>Joey Diaz</h1>
+    <p class="headline">Data Scientist | Predictive Modeling and Applied AI</p>
+    <p class="contact">
+      Austin, TX ·
+      <a href="tel:+19512396095">+1 951 239 6095</a> ·
+      <a href="mailto:joeyrdiaz@gmail.com">joeyrdiaz@gmail.com</a> ·
+      <a href="https://www.linkedin.com/in/joeyrdiaz">linkedin.com/in/joeyrdiaz</a> ·
+      <a href="https://github.com/joeyrdiaz">github.com/joeyrdiaz</a> ·
+      <a href="https://joeyrdiaz.github.io/portfolio/">joeyrdiaz.github.io/portfolio</a>
+    </p>
+
+    <h2>Summary</h2>
+    <p class="summary">Finance trained practitioner moving from senior analytics into Data Scientist roles. Shipped predictive underwriting and auto decisioning for banks and credit unions (~70% automation rate). Now at Kairos Living building resign propensity and high risk homes scores plus warehouse QA. Public work shows cost sensitive credit models, honest causal evaluation, and RAG systems judged by held out evals.</p>
+
+    <h2>Skills</h2>
+    <ul class="skills">
+      <li><b>Languages and data:</b> Python, SQL, Snowflake, pandas, NumPy, Azure DevOps</li>
+      <li><b>Modeling:</b> Classification, logistic regression, LightGBM, calibration, cost sensitive thresholds, A/B testing</li>
+      <li><b>Applied AI:</b> RAG, retrieval evals, refusal design, Streamlit tooling</li>
+      <li><b>Also used:</b> Databricks, Power BI (reporting support), R</li>
+    </ul>
+
+    <h2>Experience</h2>
+
+    <div class="job">
+      <div class="job-head"><span>Kairos Living</span><span>Austin, TX</span></div>
+      <div class="job-sub"><span>Senior Data Analyst</span><span>May 2026 – Present</span></div>
+      <ul>
+        <li>Building a predictive occupancy model to identify residents more likely to resign; partnering with property management and executives on decision use.</li>
+        <li>Designed a High Risk homes score with data science methods for portfolio risk visibility.</li>
+        <li>Built warehouse QA as a Streamlit app over Snowflake that alerts the team in Slack when data quality drifts.</li>
+        <li>Own SQL objects and analytics delivery across accounting, property management, and internal tech on a ~21 person data org (US and India).</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-head"><span>MeridianLink</span><span>Remote</span></div>
+      <div class="job-sub"><span>Sr. Data Analytics Consultant (promoted from Consultant)</span><span>Oct 2021 – May 2026</span></div>
+      <ul>
+        <li>Built predictive credit decisioning (auto approvals and auto declines) for banks and credit unions with little prior automation, reaching ~70% automation rate on applications.</li>
+        <li>Developed scoring risk models with an A/B testing framework on credit bureau and loan data; advised executives on credit decision frameworks.</li>
+        <li>Cut reporting cycle time from 3–4 weeks to about 1 week by standardizing ETL and migrating stakeholder reporting to Power BI.</li>
+        <li>Mentored analysts and delivered SQL heavy analytics across lending client engagements.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-head"><span>Harvey and Company</span><span>Newport Beach, CA</span></div>
+      <div class="job-sub"><span>M&amp;A Analyst</span><span>Sep 2018 – Feb 2020</span></div>
+      <ul>
+        <li>Analyzed B2B marketplace economics for private equity and hedge fund clients; maintained a proprietary database for acquisition targeting.</li>
+      </ul>
+    </div>
+
+    <h2>Selected projects</h2>
+    <ul>
+      <li><b>credit-risk-threshold:</b> Lending Club default model with LightGBM, isotonic calibration, and a cost based threshold. On 283,026 out of time loans, approved default rate 9.2% vs 14.9% approve all (stated LGD/margin assumptions).</li>
+      <li><b>austin-str-rents:</b> Difference in differences and event study on 36 Austin ZIPs. Naive +1.87% rent effect fails pre trend checks; trend adjusted estimate ~0%.</li>
+      <li><b>housing-credit-rag:</b> Offline RAG over FHFA, Census, CFPB, and SEC docs with held out eval (end to end accuracy 0.63; Recall@5 0.89; anchor check lifts correct refusals to 0.62).</li>
+    </ul>
+
+    <h2>Education</h2>
+    <div class="job edu">
+      <div class="job-head"><span>Western Governors University — M.S., Data Analytics</span><span>Dec 2019 – Aug 2021</span></div>
+      <div class="job-head"><span>California State University Fullerton — B.S., Finance</span><span>Aug 2015 – May 2019</span></div>
+    </div>
+  </div>
+</body>
+</html>
