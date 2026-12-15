@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <script>document.documentElement.classList.add("js");</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Joey Diaz | Data and Automation for Home Services in Austin TX</title>
-<meta name="description" content="Joey Diaz, data analyst in Austin TX. I turn Jobber and QuickBooks data into more booked jobs for home services owners, starting with a $500 pilot snapshot.">
+<title>Joey Diaz | Data Scientist in Austin TX</title>
+<meta name="description" content="Joey Diaz, data scientist in Austin TX. Credit risk modeling, causal evaluation, and applied AI with offline evals. Python, SQL, Snowflake.">
 <link rel="canonical" href="https://joeyrdiaz.github.io/portfolio/">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0e1013" media="(prefers-color-scheme: dark)">
@@ -13,18 +13,18 @@
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Joey Diaz | Data and Automation for Home Services in Austin TX">
-<meta property="og:description" content="I turn Jobber and QuickBooks data into more booked jobs for home services owners, starting with a $500 pilot snapshot.">
+<meta property="og:title" content="Joey Diaz | Data Scientist in Austin TX">
+<meta property="og:description" content="Credit risk modeling, causal evaluation, and applied AI with offline evals.">
 <meta property="og:url" content="https://joeyrdiaz.github.io/portfolio/">
 <meta property="og:image" content="https://joeyrdiaz.github.io/portfolio/assets/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Joey Diaz. I turn your Jobber and QuickBooks data into more booked jobs. Austin TX.">
+<meta property="og:image:alt" content="Joey Diaz. Data scientist. Credit risk, experiments, and applied AI. Austin TX.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Joey Diaz | Data and Automation for Home Services in Austin TX">
-<meta name="twitter:description" content="I turn Jobber and QuickBooks data into more booked jobs for home services owners, starting with a $500 pilot snapshot.">
+<meta name="twitter:title" content="Joey Diaz | Data Scientist in Austin TX">
+<meta name="twitter:description" content="Credit risk modeling, causal evaluation, and applied AI with offline evals.">
 <meta name="twitter:image" content="https://joeyrdiaz.github.io/portfolio/assets/og.png">
-<meta name="twitter:image:alt" content="Joey Diaz. I turn your Jobber and QuickBooks data into more booked jobs. Austin TX.">
+<meta name="twitter:image:alt" content="Joey Diaz. Data scientist. Credit risk, experiments, and applied AI. Austin TX.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <style>
 :root {
@@ -632,6 +632,27 @@ footer a:hover { color: var(--accent); }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 </style>
+<style>
+.work-list { display: grid; gap: 28px; margin-top: 28px; }
+.work-item { padding: 0; border: 0; background: transparent; }
+.work-item h3 { font-size: clamp(22px, 2.4vw, 28px); margin: 0 0 8px; }
+.work-item .meta { color: var(--muted); font-size: 15px; margin: 0 0 12px; }
+.work-item p { color: var(--muted); max-width: 62ch; }
+.work-item .stats { display: flex; flex-wrap: wrap; gap: 18px 28px; margin: 16px 0 0; padding: 0; list-style: none; }
+.work-item .stats li { margin: 0; }
+.work-item .stats b { display: block; font-size: 22px; letter-spacing: -0.03em; color: var(--fg); font-variant-numeric: tabular-nums; }
+.work-item .stats span { color: var(--muted); font-size: 13px; }
+.work-item .links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+.stack-row { display: flex; flex-wrap: wrap; gap: 8px 10px; margin-top: 18px; padding: 0; list-style: none; }
+.stack-row li { margin: 0; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; font-size: 13px; color: var(--muted); }
+.hero-metrics { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.hero-metrics li { margin: 0; padding: 16px 18px; border: 1px solid var(--line); border-radius: 16px; background: var(--raise); box-shadow: var(--shadow); }
+.hero-metrics b { display: block; font-size: 28px; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.hero-metrics span { color: var(--muted); font-size: 14px; }
+.about-grid { display: grid; grid-template-columns: 1.4fr 0.8fr; gap: 48px; align-items: start; }
+@media (max-width: 900px) { .about-grid { grid-template-columns: 1fr; gap: 28px; } }
+</style>
+
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -639,15 +660,12 @@ footer a:hover { color: var(--accent); }
   <div class="wrap nav-inner">
     <a class="name" href="#top">Joey Diaz</a>
     <div class="nav-links" id="nav-links">
-      <a href="#pilot">Pilot</a>
-      <a href="#demo">Demos</a>
-      <a href="#calculator">Calculator</a>
-      <a href="#pricing">Pricing</a>
-      <a href="#ai">AI</a>
+      <a href="#work">Work</a>
       <a href="#about">About</a>
+      <a href="resume.html">Resume</a>
     </div>
     <button class="btn btn-quiet nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
-    <a class="btn btn-primary" href="#contact">Email me</a>
+    <a class="btn btn-primary" href="#contact">Contact</a>
   </div>
 </nav>
 
@@ -655,337 +673,98 @@ footer a:hover { color: var(--accent); }
   <div class="wrap" id="top">
     <header class="hero">
       <div>
-        <p class="role rise">Data and automation for home services, Austin TX</p>
-        <h1 class="rise">I turn your Jobber and QuickBooks data into more booked jobs.</h1>
-        <p class="lede rise d1">Finance background, data analyst by trade. I find the leads and quotes slipping through the cracks, then help you win them back from the leads you already pay for.</p>
+        <p class="role rise">Data Scientist · Austin TX</p>
+        <h1 class="rise">Models that decide. Evals that keep them honest.</h1>
+        <p class="lede rise d1">I build credit risk models, causal checks, and applied AI systems with offline evaluation. Finance trained. Shipping predictive work at Kairos Living.</p>
         <div class="ctas rise d2">
-          <a class="btn btn-primary" href="#contact">Start a $500 pilot</a>
-          <a class="btn btn-quiet" href="#demo">See the demo</a>
+          <a class="btn btn-primary" href="#work">See selected work</a>
+          <a class="btn btn-quiet" href="resume.html">Resume</a>
+          <a class="btn btn-quiet" href="https://github.com/joeyrdiaz" rel="noopener">GitHub</a>
         </div>
-        <ul class="trust rise d3">
-          <li>Fixed scope, fixed price</li>
-          <li>Built in your own accounts</li>
-          <li>Plain English findings</li>
-        </ul>
       </div>
       <div class="stage rise d3" id="stage">
-        <div class="float par" style="--d:8px">
-          <div class="window">
-            <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>{{company}} snapshot</span></div>
-            {{hero_window}}
-          </div>
-        </div>
-        <div class="chip c1 float f2 par" style="--d:18px"><span>Reply in 15 min</span><b class="pos">{{cr15}}</b></div>
-        <div class="chip c2 float f3 par" style="--d:14px"><span>Reply after 24 hrs</span><b class="neg">{{cr24}}</b></div>
+        <ul class="hero-metrics float par" style="--d:8px">
+          <li><b>9.2%</b><span>Default rate on approved loans after cost based threshold (vs 14.9% approve all)</span></li>
+          <li><b>0%</b><span>Detectable rent effect from Austin STR rules after pre trend checks</span></li>
+          <li><b>0.63</b><span>End to end accuracy on held out housing and credit RAG eval</span></li>
+        </ul>
       </div>
     </header>
-
-    <div class="numbers" role="list" aria-label="At a glance">
-      <div role="listitem"><b class="num"><span class="sr-only">$500</span><span aria-hidden="true" data-count>$500</span></b><span class="what">pilot snapshot, first 3 clients only</span></div>
-      <div role="listitem"><b class="num"><span class="sr-only">2 weeks</span><span aria-hidden="true" data-count>2 weeks</span></b><span class="what">from data access to first findings</span></div>
-      <div role="listitem"><b class="num pos"><span class="sr-only">{{cr15}}</span><span aria-hidden="true" data-count>{{cr15}}</span></b><span class="what">close rate when the first reply came within 15 minutes, vs <strong class="neg">{{cr24}}</strong> after 24 hours</span><p class="tag-demo">{{label}}</p></div>
-      <div role="listitem"><b class="num neg"><span class="sr-only">{{stale_value}}</span><span aria-hidden="true" data-count>{{stale_value}}</span></b><span class="what">in quotes awaiting a response for more than 14 days</span><p class="tag-demo">{{label}}</p></div>
-    </div>
   </div>
 
-  <div class="tools" aria-labelledby="tools-cap">
+  <section id="work" class="ent">
     <div class="wrap">
-      <p class="cap" id="tools-cap">Data and tools I work with</p>
-      <div class="marquee">
-        <div class="track">
-          <span>Jobber</span><span>QuickBooks Online</span><span>Housecall Pro</span><span>ServiceTitan exports</span><span>Google Sheets</span><span>Apps Script</span><span>Python</span><span>pandas</span><span>SQL</span><span>Zapier</span><span>Make</span><span>Power BI</span><span>Tableau</span>
-          <span aria-hidden="true">Jobber</span><span aria-hidden="true">QuickBooks Online</span><span aria-hidden="true">Housecall Pro</span><span aria-hidden="true">ServiceTitan exports</span><span aria-hidden="true">Google Sheets</span><span aria-hidden="true">Apps Script</span><span aria-hidden="true">Python</span><span aria-hidden="true">pandas</span><span aria-hidden="true">SQL</span><span aria-hidden="true">Zapier</span><span aria-hidden="true">Make</span><span aria-hidden="true">Power BI</span><span aria-hidden="true">Tableau</span>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <section id="pilot">
-    <div class="wrap">
-      <span class="tag">How a pilot works</span>
-      <h2 class="sec-title">Start small, prove it, then fix the leak</h2>
-      <p class="sec-lede">Each step stands on its own. You only move to the next one if the last one paid off, and every step has a fixed scope and a fixed price agreed before I start.</p>
-      <ol class="steps">
-        <li class="step">
-          <h3>Pilot snapshot</h3>
-          <div class="meta"><span class="pill accent">$500</span><span class="pill">2 weeks</span></div>
-          <p>I connect to your field service tool and accounting exports, clean the data, and deliver a one page view of leads, quotes, close rate and revenue. You also get a short written memo of what I found and what I would fix first.</p>
-        </li>
-        <li class="step">
-          <h3>Owner dashboard</h3>
-          <div class="meta"><span class="pill accent">$1,500</span><span class="pill">2 to 3 weeks</span></div>
-          <p>A multi page dashboard that refreshes on its own: leads by source, quotes, close rate, jobs, revenue and margin by job type, so you can check the business in five minutes on Monday morning.</p>
-        </li>
-        <li class="step">
-          <h3>Lead response and quote follow up</h3>
-          <div class="meta"><span class="pill accent">$1,200</span><span class="pill">2 weeks</span></div>
-          <p>An instant reply to every new lead, a polite follow up sequence for open quotes, and a weekly report of leads nobody answered. Built in your own accounts so you keep everything.</p>
-        </li>
-      </ol>
-      <h3 class="sub-title">What I ask in return for the pilot price</h3>
-      <div class="bento">
-        <div class="cell wash c-3">
-          <h3>Honest feedback</h3>
-          <p>A 30 minute call at the end of the pilot. Tell me what was useful, what was not, and what you would change.</p>
-        </div>
-        <div class="cell c-3">
-          <h3>A testimonial, only if it helped</h3>
-          <p>A short written testimonial if the pilot was worth your time, permission to share an anonymized case study with your business name removed, and one referral introduction if you were happy with the work.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="demo" class="ent">
-    <div class="wrap">
-      <span class="tag">Demo projects</span>
-      <h2 class="sec-title">What the work looks like</h2>
-      <p class="sec-lede">Built on a synthetic dataset for a made up business called {{company}}, covering {{n_leads}} leads from {{period}}. The dashboards I build for a client look like these views of the data.</p>
-      <div class="bento" style="margin-top:44px">
-
-        <div class="cell c-4">
-          {{chart_close}}
-        </div>
-        <article class="cell c-2" aria-labelledby="p2-h">
-          <span class="kicker">Offer A demo</span>
-          <h3 id="p2-h">Lead and Revenue Snapshot</h3>
-          <dl class="par-list">
-            <div><dt>Problem</dt><dd>The owner knows leads come in but not which ones turn into jobs, or how fast the team replies.</dd></div>
-            <div><dt>Approach</dt><dd>Join requests, quotes and jobs, then measure close rate by lead source and by time to first reply.</dd></div>
-            <div><dt>Result</dt><dd>Close rate was <strong class="pos">{{cr15}}</strong> with a first reply within 15 minutes and <strong class="neg">{{cr24}}</strong> after 24 hours. Overall close rate {{cr_all}} across {{n_leads}} leads. Median first reply {{median_resp}}.</dd></div>
-          </dl>
-          <ul class="uses" aria-label="Tools"><li>Python</li><li>pandas</li><li>SQL</li><li>Google Sheets</li></ul>
-          <p class="tag-demo">{{label}}</p>
-        </article>
-
-        <article class="cell ink c-2" aria-labelledby="p3-h">
-          <span class="kicker">Offer B demo</span>
-          <h3 id="p3-h">Owner Dashboard</h3>
-          <dl class="par-list">
-            <div><dt>Problem</dt><dd>Revenue swings with the seasons and the owner plans staff and inventory by gut feel.</dd></div>
-            <div><dt>Approach</dt><dd>Monthly leads against revenue, margin by job type, and a simple weekly forecast of jobs and revenue by job type with a range.</dd></div>
-            <div><dt>Result</dt><dd>Margin ranged from {{margin_low}} on {{margin_low_type}} to {{margin_high}} on {{margin_high_type}}. Average replacement ticket {{ticket_repl}}.</dd></div>
-          </dl>
-          <ul class="uses" aria-label="Tools"><li>Python</li><li>QuickBooks export</li><li>Job costing</li></ul>
-          <p class="tag-demo">{{label}}</p>
-        </article>
-        <div class="cell c-4">
-          {{chart_jobs}}
-        </div>
-
-        <div class="cell dark c-4">
-          {{chart_monthly}}
-        </div>
-        <div class="cell wash c-2">
-          <span class="kicker">How the data moves</span>
-          <h3>From messy exports to one weekly view</h3>
-          <div class="flow" aria-label="Field service export, then clean, then join, then dashboard"><span>Export</span><i aria-hidden="true">&rarr;</i><span>Clean</span><i aria-hidden="true">&rarr;</i><span>Join</span><i aria-hidden="true">&rarr;</i><span>Dashboard</span></div>
-          <p>Blank job types, duplicate clients and inconsistent city spellings get fixed first, so every number on the dashboard can be traced back to a row in your export.</p>
-        </div>
-
-        <div class="cell c-3">
-          <span class="kicker">The pool a follow up goes after</span>
-          <p class="big neg num"><span class="sr-only">{{stale_value}}</span><span aria-hidden="true" data-count>{{stale_value}}</span></p>
-          <p>{{stale_n}} quotes awaiting a response for more than 14 days after they were sent.</p>
-          <div class="flow" aria-label="Follow up schedule: day 2, day 5, day 10"><span>Quote sent</span><i aria-hidden="true">&rarr;</i><span>Day 2</span><i aria-hidden="true">&rarr;</i><span>Day 5</span><i aria-hidden="true">&rarr;</i><span>Day 10</span></div>
-          <p class="tag-demo">{{label}}</p>
-        </div>
-        <article class="cell c-3" aria-labelledby="p4-h">
-          <span class="kicker">Offer C demo</span>
-          <h3 id="p4-h">Lead Response and Quote Follow Up Automation</h3>
-          <dl class="par-list">
-            <div><dt>Problem</dt><dd>Quotes go out and then nobody follows up, so good jobs quietly expire.</dd></div>
-            <div><dt>Approach</dt><dd>A form feeds a sheet, Apps Script sends an instant reply and a timed follow up on open quotes, stops when a quote is approved, and flags leads with no reply.</dd></div>
-            <div><dt>Result</dt><dd>{{stale_n}} quotes worth <strong class="neg">{{stale_value}}</strong> sat awaiting a response for more than 14 days, the pool a follow up sequence goes after.</dd></div>
-          </dl>
-          <ul class="uses" aria-label="Tools"><li>Google Forms</li><li>Google Sheets</li><li>Apps Script</li></ul>
-          <p class="tag-demo">{{label}}</p>
-        </article>
-
-        <div class="cell dark c-4">
-          {{chart_age}}
-        </div>
-        <div class="cell c-2">
-          {{chart_open}}
-        </div>
-
-        <article class="cell c-2" aria-labelledby="p5-h">
-          <span class="kicker">Sales tool</span>
-          <h3 id="p5-h">Quote Leak Calculator</h3>
-          <dl class="par-list">
-            <div><dt>Problem</dt><dd>Owners want to know what slow replies cost them before paying for anything.</dd></div>
-            <div><dt>Approach</dt><dd>Apply the demo close rate by reply time curve to your own leads, ticket and reply speed.</dd></div>
-            <div><dt>Result</dt><dd>An estimate of monthly and yearly revenue left on the table.</dd></div>
-          </dl>
-          <ul class="uses" aria-label="Tools"><li>JavaScript</li><li>Reply time curve</li><li>Automated tests</li></ul>
-          <a class="btn btn-primary" href="#calculator">Try it with your numbers</a>
-          <p class="tag-demo">{{label}}</p>
-        </article>
-        <div class="cell c-4">
-          {{chart_sources}}
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="calculator" class="ent">
-    <div class="wrap">
-      <span class="tag">Quote Leak Calculator</span>
-      <h2 class="sec-title">What could faster replies be worth?</h2>
-      <p class="sec-lede">Estimate tool. Your numbers will differ. The reply time curve comes from synthetic demo data, not real shops.</p>
-      <div class="calc">
-        <form class="cell" id="calc-form" novalidate autocomplete="off" onsubmit="return false">
-          <div class="field">
-            <label for="leads">Leads per month</label>
-            <div class="input"><input id="leads" type="number" inputmode="decimal" min="1" max="100000" step="any" value="{{def_leads}}" aria-describedby="leads-err" aria-invalid="false"><span class="unit" aria-hidden="true">leads</span></div>
-            <p class="err" id="leads-err" aria-live="polite"></p>
-          </div>
-          <div class="field">
-            <label for="ticket">Average quote value ($)</label>
-            <div class="input"><span class="unit pre" aria-hidden="true">$</span><input id="ticket" type="number" inputmode="decimal" min="1" max="1000000" step="any" value="{{def_ticket}}" aria-describedby="ticket-err" aria-invalid="false"></div>
-            <p class="err" id="ticket-err" aria-live="polite"></p>
-          </div>
-          <div class="field">
-            <label for="close">Current close rate (%)</label>
-            <div class="input"><input id="close" type="number" inputmode="decimal" min="0.1" max="95" step="any" value="{{def_close}}" aria-describedby="close-err" aria-invalid="false"><span class="unit" aria-hidden="true">%</span></div>
-            <p class="err" id="close-err" aria-live="polite"></p>
-          </div>
-          <div class="field">
-            <label for="hours">Hours to first reply (0 to 72)</label>
-            <div class="input"><input id="hours" type="number" inputmode="decimal" min="0" max="72" step="any" value="{{def_hours}}" aria-describedby="hours-err hours-presets" aria-invalid="false"><span class="unit" aria-hidden="true">hours</span></div>
-            <p class="err" id="hours-err" aria-live="polite"></p>
-            <div class="presets" id="hours-presets" role="group" aria-label="Quick reply times">
-              <button type="button" data-hours="1" aria-pressed="false">1 hour</button>
-              <button type="button" data-hours="8" aria-pressed="false">Same day</button>
-              <button type="button" data-hours="30" aria-pressed="false">Next day</button>
-            </div>
-          </div>
-          <p class="hint">Defaults come from the demo: about {{def_leads}} leads a month, average ticket, overall close rate and median reply time. The estimate updates as you type.</p>
-        </form>
-        <div class="cell result">
-          <div class="r-head">
-            <p class="r-k">Revenue left on the table</p>
-            <span class="r-chip" id="r-bucket"></span>
-          </div>
-          <div class="r-main" aria-live="polite">
-            <p id="r-month">$0</p>
-            <span class="r-per">per month</span>
-          </div>
-          <div class="r-stats">
-            <div><span class="r-k">Per year</span><b id="r-year">$0</b></div>
-            <div><span class="r-k">Extra jobs a month</span><b id="r-jobs">0</b></div>
-            <div><span class="r-k">Close rate lift</span><b id="r-lift">0 pts</b></div>
-          </div>
-          <div class="r-compare" aria-hidden="true">
-            <div class="rc-row"><span>Your close rate now</span><b id="r-now">0%</b><div class="rc-track"><i class="base" id="r-now-bar"></i></div></div>
-            <div class="rc-row"><span>Replying within 15 minutes</span><b id="r-new">0%</b><div class="rc-track"><i class="base" id="r-base-bar"></i><i class="gain" id="r-gain-bar"></i></div></div>
-          </div>
-          <p id="r-text" aria-live="polite"></p>
-          <details class="math">
-            <summary>See the math with your numbers</summary>
-            <ol class="formula" id="r-formula"></ol>
-            <p class="how">In the demo data, leads answered within 15 minutes closed at {{cr15}}. I compare that with the demo close rate for your reply time, scale your current close rate by that ratio (capped at 95%), multiply the extra close rate by your monthly leads to get extra jobs, then multiply by your average quote value.</p>
-          </details>
-          <p class="tag-demo">{{label}}</p>
-        </div>
-      </div>
-      <noscript><p class="hint" style="margin-top:16px">Turn on JavaScript to use the calculator. The script is on this page and does not contact any server.</p></noscript>
-    </div>
-  </section>
-
-  <section id="pricing" class="ent">
-    <div class="wrap">
-      <span class="tag">Offers and pricing</span>
-      <h2 class="sec-title">Fixed scope, fixed price</h2>
-      <p class="sec-lede">A one page scope and a fixed price before any work starts. No hourly billing and no surprises.</p>
-      <div class="offers">
-        <article class="cell offer featured">
-          <span class="badge">First 3 clients only</span>
-          <h3>A. Pilot snapshot</h3>
-          <p class="price">$500</p>
-          <p class="time">2 weeks</p>
-          <ul><li>One page view of leads, quotes, close rate and revenue</li><li>Written findings memo</li><li>Walkthrough call</li></ul>
-          <a class="btn btn-accent" href="#contact">Start a $500 pilot</a>
-        </article>
-        <article class="cell offer">
-          <h3>B. Owner dashboard</h3>
-          <p class="price">$1,500</p>
-          <p class="time">2 to 3 weeks</p>
-          <ul><li>Multi page, auto refresh</li><li>Margin by job type</li><li>Simple revenue forecast</li></ul>
-        </article>
-        <article class="cell offer">
-          <h3>C. Follow up automation</h3>
-          <p class="price">$1,200</p>
-          <p class="time">2 weeks</p>
-          <ul><li>Instant replies to new leads</li><li>Quote follow up sequence</li><li>Weekly missed lead report</li></ul>
-        </article>
-        <article class="cell offer">
-          <h3>D. Monthly support</h3>
-          <p class="price">$300 <span class="per">per month</span></p>
-          <p class="time">Month to month</p>
-          <ul><li>Monthly review call</li><li>Dashboard upkeep</li><li>Small changes</li></ul>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section id="ai" class="ent">
-    <div class="wrap ai">
-      <div>
-        <span class="tag">AI with guardrails</span>
-        <h2 class="sec-title">How I use AI</h2>
-        <p class="statement">AI is part of how I work every day. I use it to build faster, I put it inside the work where it saves an owner real time, and I wrap it in guardrails so <em>a person stays in control</em>.</p>
-        <div class="ai-stats">
-          <div><b>0</b><span>customer phone numbers or addresses sent to AI tools</span></div>
-          <div><b>100%</b><span>of outputs reviewed by me before you see them</span></div>
-        </div>
-      </div>
-      <div class="ai-groups">
-        <div class="ai-group">
-          <h3>To build faster</h3>
-          <p>I write the spec, use AI assistants to draft scripts, queries and dashboards, then review and test every piece myself. The calculator on this page ships with automated tests that check its math on every change.</p>
-        </div>
-        <div class="ai-group">
-          <h3>Inside the work</h3>
-          <ul>
-            <li>Drafts quote follow up texts and emails in the owner's own voice, for the owner to approve.</li>
-            <li>Sorts messy free text job notes into clean job types, so margin by job type holds up.</li>
-            <li>Writes a first draft of the findings memo, which I check against the data line by line.</li>
-            <li>Turns the monthly numbers into a plain English summary with three things to act on.</li>
+      <span class="tag">Selected work</span>
+      <h2 class="sec-title">Three proofs. Deep DS, decision science, applied AI.</h2>
+      <p class="sec-lede">Hiring managers get one path: method, metric, limitation. Full writeups live on GitHub.</p>
+      <div class="work-list">
+        <article class="work-item rise">
+          <h3>Credit risk threshold</h3>
+          <p class="meta">Supervised ML · Lending Club · LightGBM + calibration</p>
+          <p>A default model judged by expected cost and calibration, not AUC alone. Origination features only, leakage guards, out of time 2015 test set of 283,026 loans.</p>
+          <ul class="stats">
+            <li><b>0.140</b><span>Cost based decline threshold</span></li>
+            <li><b>59.7%</b><span>Approval rate at that line</span></li>
+            <li><b>9.2%</b><span>Default rate on approved loans</span></li>
           </ul>
-        </div>
-        <div class="ai-group">
-          <h3>With guardrails</h3>
-          <ul>
-            <li>Nothing goes to a customer without a person approving it.</li>
-            <li>The work happens in your own accounts, so you own every sheet, script and dashboard.</li>
-            <li>Automated texts only go to customers who have given consent.</li>
-            <li>If an AI service is down, the plain automations keep running.</li>
-            <li>Fixed scope and fixed price, agreed before I start.</li>
+          <div class="links">
+            <a class="btn btn-quiet" href="https://github.com/joeyrdiaz/credit-risk-threshold" rel="noopener">GitHub</a>
+          </div>
+        </article>
+        <article class="work-item rise">
+          <h3>Austin short term rentals and rents</h3>
+          <p class="meta">Causal · DiD and event study · 36 ZIP codes</p>
+          <p>Did Austin’s 2025 STR rules move long term rents? A naive +1.87% dies after pre trend, placebo date, and trend adjusted checks. Honest negative result.</p>
+          <ul class="stats">
+            <li><b>+1.87%</b><span>Naive DiD per 1 SD exposure</span></li>
+            <li><b>+0.08%</b><span>Trend adjusted DiD</span></li>
+            <li><b>No</b><span>Detectable policy effect so far</span></li>
           </ul>
-        </div>
+          <div class="links">
+            <a class="btn btn-quiet" href="https://github.com/joeyrdiaz/austin-str-rents" rel="noopener">GitHub</a>
+          </div>
+        </article>
+        <article class="work-item rise">
+          <h3>Housing and credit RAG</h3>
+          <p class="meta">Applied AI · Offline RAG · Held out eval</p>
+          <p>Research assistant over FHFA, Census, CFPB, and SEC housing and credit documents. Citations, refusals, and graded failure modes. No demo theater.</p>
+          <ul class="stats">
+            <li><b>0.63</b><span>End to end accuracy (test)</span></li>
+            <li><b>0.89</b><span>Recall@5 on answerable items</span></li>
+            <li><b>0.62</b><span>Correct refusals with anchor check</span></li>
+          </ul>
+          <div class="links">
+            <a class="btn btn-quiet" href="https://github.com/joeyrdiaz/housing-credit-rag" rel="noopener">GitHub</a>
+          </div>
+        </article>
       </div>
     </div>
   </section>
 
   <section id="about" class="ent">
-    <div class="wrap about">
+    <div class="wrap about-grid">
       <div>
         <span class="tag">About</span>
-        <h2 class="sec-title">The analyst behind the numbers</h2>
-        <p class="statement">I have spent 5+ years turning messy data into decisions people actually act on. Now I bring that to home services owners, <em>one export at a time</em>.</p>
-        <p class="about-more">I hold a master's degree in data analytics and a finance degree, and I am based in Austin TX. The work has always been the same: find where money is slipping, show it plainly, and build the simple fix.</p>
-        <ul class="why">
-          <li><b>Plain English.</b> Three things to act on, not a thick deck.</li>
-          <li><b>Yours to keep.</b> Everything is built in your own accounts.</li>
-          <li><b>No surprises.</b> Fixed scope and price before I start.</li>
+        <h2 class="sec-title">From lending decisioning to DS systems</h2>
+        <p class="statement">I spent years putting auto approvals and auto declines in front of banks and credit unions that had little automated decisioning, reaching about a 70% automation rate. At Kairos Living I build predictive occupancy work, a high risk homes score, and warehouse QA that pages the team in Slack.</p>
+        <p class="about-more">M.S. Data Analytics. B.S. Finance. I want the next chapter inside tech or fintech where statistics and AI are the daily job.</p>
+        <ul class="stack-row" aria-label="Stack">
+          <li>Python</li>
+          <li>SQL</li>
+          <li>Snowflake</li>
+          <li>scikit-learn</li>
+          <li>LightGBM</li>
+          <li>Experimentation</li>
+          <li>RAG evals</li>
+          <li>Azure DevOps</li>
+          <li>Streamlit</li>
         </ul>
       </div>
       <dl class="creds">
-        <div><dt>5+ years</dt><dd>in analytics, reporting and automation</dd></div>
-        <div><dt>M.S.</dt><dd>Data Analytics</dd></div>
-        <div><dt>B.S.</dt><dd>Finance</dd></div>
-        <div><dt>Austin TX</dt><dd>Home base</dd></div>
+        <div><dt>Kairos Living</dt><dd>Senior Data Analyst, May 2026 to present</dd></div>
+        <div><dt>MeridianLink</dt><dd>Analytics consultant through Sr., Oct 2021 to May 2026</dd></div>
+        <div><dt>M.S.</dt><dd>Data Analytics, Western Governors University</dd></div>
+        <div><dt>B.S.</dt><dd>Finance, Cal State Fullerton</dd></div>
       </dl>
     </div>
   </section>
@@ -993,12 +772,13 @@ footer a:hover { color: var(--accent); }
   <section class="contact ent" id="contact">
     <div class="wrap">
       <span class="tag">Contact</span>
-      <h2>Want to see your own numbers?</h2>
-      <p class="sec-lede">Tell me what tools you use and roughly how many leads you get a month. I will reply with whether a pilot makes sense.</p>
+      <h2>Hiring for a Data Scientist who can defend a metric?</h2>
+      <p class="sec-lede">Austin based. Open to remote or hybrid. Happy to walk a hiring manager through any of the three repos.</p>
       <div class="row">
         <span class="addr" id="addr">joeyrdiaz@gmail.com</span>
         <button class="btn btn-primary" id="copy" type="button">Copy address</button>
-        <a class="btn btn-quiet" href="mailto:joeyrdiaz@gmail.com?subject=Pilot%20snapshot">Email me about a pilot</a>
+        <a class="btn btn-quiet" href="mailto:joeyrdiaz@gmail.com?subject=Data%20Scientist%20role">Email Joey</a>
+        <a class="btn btn-quiet" href="https://www.linkedin.com/in/joeyrdiaz" rel="noopener">LinkedIn</a>
       </div>
     </div>
   </section>
@@ -1006,7 +786,7 @@ footer a:hover { color: var(--accent); }
 
 <footer>
   <div class="wrap">
-    <p>Demo data is synthetic. Demo Company is a made up business, and no figure on this page is a client result.</p>
+    <p>Project metrics come from the public GitHub reports linked above. Employer work metrics are Joey’s and exclude confidential client detail.</p>
     <div class="line">
       <span>&copy; 2026 Joey Diaz</span>
       <a href="#top">Back to top</a>
@@ -1014,211 +794,52 @@ footer a:hover { color: var(--accent); }
   </div>
 </footer>
 
-
 <script>
-/* CALC START */
-// Close rate by first reply time bucket. Source: demo_numbers.json
-// close_rate_by_response_bucket for the synthetic company, seed {{seed}}.
-var DEMO_BUCKETS = {{buckets_js}};
-function bucketFor(hours){
-  if (hours <= 0.25) return "<=15m";
-  if (hours <= 1) return "15 to 60m";
-  if (hours <= 4) return "1 to 4h";
-  if (hours <= 24) return "4 to 24h";
-  return ">24h";
-}
-function quoteLeak(leads, ticket, closePct, hours){
-  var errors = {};
-  function num(v){ return (v === "" || v === null || v === undefined) ? NaN : Number(v); }
-  leads = num(leads); ticket = num(ticket); closePct = num(closePct); hours = num(hours);
-  if (!isFinite(leads)) errors.leads = "Enter your leads per month.";
-  else if (leads <= 0) errors.leads = "Leads per month must be more than 0.";
-  else if (leads > 100000) errors.leads = "Use 100,000 or fewer leads per month.";
-  if (!isFinite(ticket)) errors.ticket = "Enter an average quote value.";
-  else if (ticket <= 0) errors.ticket = "Average quote value must be more than $0.";
-  else if (ticket > 1000000) errors.ticket = "Use $1,000,000 or less.";
-  if (!isFinite(closePct)) errors.close = "Enter your current close rate.";
-  else if (closePct <= 0) errors.close = "Close rate must be more than 0%.";
-  else if (closePct > 95) errors.close = "Use a close rate of 95% or less.";
-  if (!isFinite(hours)) errors.hours = "Enter hours to first reply.";
-  else if (hours < 0) errors.hours = "Hours cannot be negative.";
-  else if (hours > 72) errors.hours = "Use 72 hours or less. Anything slower falls in the slowest bucket anyway.";
-  if (Object.keys(errors).length) return { ok: false, errors: errors };
-  var current = closePct / 100;
-  var bucket = bucketFor(hours);
-  var fastRate = DEMO_BUCKETS["<=15m"], curRate = DEMO_BUCKETS[bucket];
-  var ratio = fastRate / curRate;
-  var modeled = Math.min(0.95, current * ratio);
-  if (modeled < current) modeled = current;
-  var extraJobs = leads * (modeled - current);
-  var monthly = extraJobs * ticket;
-  return { ok: true, noGap: bucket === "<=15m" || modeled === current, bucket: bucket, ratio: ratio,
-    fastRate: fastRate, bucketRate: curRate, current: current, modeled: modeled,
-    extraJobs: extraJobs, monthly: monthly, annual: monthly * 12, leads: leads, ticket: ticket, hours: hours };
-}
-if (typeof module !== "undefined") module.exports = { quoteLeak: quoteLeak, bucketFor: bucketFor, DEMO_BUCKETS: DEMO_BUCKETS };
-/* CALC END */
-if (typeof document !== "undefined") (function(){
-  var ids = ["leads","ticket","close","hours"];
-  function $(id){ return document.getElementById(id); }
-  function money(v){ return "$" + Math.round(v).toLocaleString("en-US"); }
-  function pct(v){ return (v * 100).toFixed(1) + "%"; }
-  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var q = new URLSearchParams(location.search);
-  ids.forEach(function(id){ if (q.has(id)) $(id).value = q.get(id); });
-  var result = document.querySelector(".result");
-  var presets = document.querySelectorAll("#hours-presets button");
-  function syncPresets(){
-    presets.forEach(function(b){ b.setAttribute("aria-pressed", String(Number(b.getAttribute("data-hours")) === Number($("hours").value))); });
-  }
-  function run(){
-    var r = quoteLeak($("leads").value, $("ticket").value, $("close").value, $("hours").value);
-    ids.forEach(function(id){ var m = (!r.ok && r.errors[id]) || ""; $(id + "-err").textContent = m; $(id).setAttribute("aria-invalid", m ? "true" : "false"); });
-    syncPresets();
-    if (!r.ok){
-      result.classList.remove("has-gap");
-      result.classList.add("is-bad");
-      $("r-month").textContent = "Check inputs";
-      ["r-year", "r-jobs", "r-lift", "r-now", "r-new"].forEach(function(id){ $(id).textContent = "\u00a0"; });
-      $("r-bucket").textContent = "Waiting for valid inputs";
-      bars(0, 0);
-      $("r-text").textContent = "Fix the highlighted fields to see an estimate.";
-      steps([]);
-      return;
-    }
-    result.classList.remove("is-bad");
-    var bucketName = r.bucket.replace("<=", "within ").replace(">", "over ").replace("m", " min").replace("h", " hours").replace("  ", " ");
-    $("r-bucket").textContent = "Reply bucket: " + bucketName;
-    $("r-month").textContent = money(r.monthly);
-    $("r-year").textContent = money(r.annual);
-    $("r-jobs").textContent = r.extraJobs.toFixed(1);
-    $("r-lift").textContent = "+" + ((r.modeled - r.current) * 100).toFixed(1) + " pts";
-    $("r-now").textContent = pct(r.current);
-    $("r-new").textContent = pct(r.modeled);
-    bars(r.current, r.modeled);
-    if (r.noGap){
-      result.classList.remove("has-gap");
-      $("r-text").textContent = r.bucket === "<=15m" ? "You already reply within 15 minutes, so the model shows no gap to close. Nice work." : "Your close rate is already at the 95% cap, so the model shows no gap.";
-      steps([["Modeled close rate", "same as your current close rate", pct(r.current)]]);
-      return;
-    }
-    result.classList.add("has-gap");
-    $("r-text").textContent = "Replying within 15 minutes could lift your close rate from " + pct(r.current) + " to about " + pct(r.modeled) + ", or about " + r.extraJobs.toFixed(1) + " more jobs a month.";
-    steps([
-      ["Modeled close rate", "min(95%, " + pct(r.current) + " x (" + pct(r.fastRate) + " / " + pct(r.bucketRate) + "))", pct(r.modeled)],
-      ["Extra jobs per month", r.leads + " x (" + pct(r.modeled) + " minus " + pct(r.current) + ")", r.extraJobs.toFixed(2)],
-      ["Per month", r.extraJobs.toFixed(2) + " x " + money(r.ticket), money(r.monthly)],
-      ["Per year", money(r.monthly) + " x 12", money(r.annual)],
-      ["Demo bucket used", r.hours + " hours falls in " + bucketName, pct(r.bucketRate)]
-    ]);
-  }
-  function bars(now, next){
-    $("r-now-bar").style.width = (now * 100) + "%";
-    $("r-base-bar").style.width = (now * 100) + "%";
-    $("r-gain-bar").style.width = (Math.max(0, next - now) * 100) + "%";
-  }
-  function steps(list){
-    var ol = $("r-formula");
-    ol.textContent = "";
-    list.forEach(function(row){
-      var li = document.createElement("li");
-      var k = document.createElement("span"); k.className = "f-k"; k.textContent = row[0];
-      var eq = document.createElement("span"); eq.className = "f-eq"; eq.textContent = row[1] + " =";
-      var v = document.createElement("b"); v.textContent = row[2];
-      li.appendChild(k); li.appendChild(eq); li.appendChild(v);
-      ol.appendChild(li);
+(function () {
+  var toggle = document.getElementById("nav-toggle");
+  var links = document.getElementById("nav-links");
+  if (toggle && links) {
+    toggle.addEventListener("click", function () {
+      var open = links.classList.toggle("open");
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
     });
   }
-  ids.forEach(function(id){ $(id).addEventListener("input", run); });
-  presets.forEach(function(b){ b.addEventListener("click", function(){ $("hours").value = b.getAttribute("data-hours"); run(); }); });
-  run();
-  if (location.hash === "#calculator") $("calculator").scrollIntoView();
-
-  var toggle = $("nav-toggle"), links = $("nav-links");
-  function closeNav(){ links.classList.remove("open"); toggle.setAttribute("aria-expanded", "false"); toggle.textContent = "Menu"; }
-  toggle.addEventListener("click", function(){
-    var open = !links.classList.contains("open");
-    links.classList.toggle("open", open);
-    toggle.setAttribute("aria-expanded", String(open));
-    toggle.textContent = open ? "Close" : "Menu";
-  });
-  links.addEventListener("click", function(e){ if (e.target.closest("a")) closeNav(); });
-  document.addEventListener("keydown", function(e){ if (e.key === "Escape" && links.classList.contains("open")) { closeNav(); toggle.focus(); } });
-
-  $("copy").addEventListener("click", function(){
-    var b = this, t = $("addr").textContent;
-    function ok(){ b.textContent = "Copied"; setTimeout(function(){ b.textContent = "Copy address"; }, 1600); }
-    function sel(){ var r = document.createRange(); r.selectNodeContents($("addr")); var g = getSelection(); g.removeAllRanges(); g.addRange(r); }
-    try { navigator.clipboard.writeText(t).then(ok, sel); } catch (e) { sel(); }
-  });
-
-  var nav = document.querySelector(".nav");
-  var sentinel = document.createElement("div");
-  sentinel.style.cssText = "position:absolute;top:80px;height:1px;width:1px";
-  document.body.prepend(sentinel);
-  if ("IntersectionObserver" in window) {
-    new IntersectionObserver(function(e){ nav.classList.toggle("scrolled", !e[0].isIntersecting); }).observe(sentinel);
-  }
-
-  document.querySelectorAll(".cell").forEach(function(c){
-    c.addEventListener("pointermove", function(ev){
-      var r = c.getBoundingClientRect();
-      c.style.setProperty("--x", (ev.clientX - r.left) + "px");
-      c.style.setProperty("--y", (ev.clientY - r.top) + "px");
+  var copy = document.getElementById("copy");
+  var addr = document.getElementById("addr");
+  if (copy && addr) {
+    copy.addEventListener("click", function () {
+      var text = addr.textContent.trim();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          copy.textContent = "Copied";
+          setTimeout(function () { copy.textContent = "Copy address"; }, 1600);
+        });
+      }
     });
-  });
-
-  function countUp(el){
-    if (el.getAttribute("data-done")) return;
-    el.setAttribute("data-done", "1");
-    var final = el.textContent;
-    var m = final.match(/^([^0-9]*)([0-9][0-9,]*(?:\.[0-9]+)?)(.*)$/);
-    if (!m || reduce) return;
-    var pre = m[1], raw = m[2], suf = m[3];
-    var to = parseFloat(raw.replace(/,/g, ""));
-    var dec = (raw.split(".")[1] || "").length;
-    var t0 = null, dur = 1400;
-    function step(t){
-      if (!t0) t0 = t;
-      var k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
-      var v = to * e;
-      el.textContent = k < 1 ? pre + v.toLocaleString("en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec }) + suf : final;
-      if (k < 1) requestAnimationFrame(step);
+  }
+  if (!window.matchMedia || !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    var io = "IntersectionObserver" in window ? new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) entry.target.classList.add("in");
+      });
+    }, { threshold: 0.12 }) : null;
+    document.querySelectorAll(".rise, .ent").forEach(function (el) {
+      if (io) io.observe(el); else el.classList.add("in");
+    });
+    var stage = document.getElementById("stage");
+    if (stage) {
+      stage.addEventListener("pointermove", function (e) {
+        var r = stage.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width - 0.5;
+        var y = (e.clientY - r.top) / r.height - 0.5;
+        stage.querySelectorAll(".par").forEach(function (node) {
+          var d = parseFloat(getComputedStyle(node).getPropertyValue("--d")) || 10;
+          node.style.transform = "translate(" + (x * d) + "px," + (y * d) + "px)";
+        });
+      });
     }
-    requestAnimationFrame(step);
-  }
-
-  var targets = [].slice.call(document.querySelectorAll("section .tag, section .sec-title, section .sec-lede, .numbers > div, .step, .sub-title, .bento .cell, .calc > .cell, .offers .cell, .ai .statement, .ai-stats > div, .ai-group, .about .statement, .about-more, .why li, .creds div, .contact h2, .contact .row"));
-  var groups = new Map();
-  targets.forEach(function(el){
-    var parent = el.parentElement, i = groups.get(parent) || 0;
-    groups.set(parent, i + 1);
-    el.style.setProperty("--delay", Math.min(i, 6) * 0.07 + "s");
-    el.classList.add("reveal");
-  });
-  function reveal(el){
-    el.classList.add("in");
-    el.querySelectorAll("[data-count]").forEach(countUp);
-  }
-  if (reduce || !("IntersectionObserver" in window)) {
-    targets.forEach(function(el){ el.classList.add("in"); });
   } else {
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){ if (e.isIntersecting) { reveal(e.target); io.unobserve(e.target); } });
-    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
-    targets.forEach(function(el){ io.observe(el); });
-  }
-
-  var stage = $("stage");
-  if (stage && !reduce && matchMedia("(pointer: fine)").matches) {
-    var hero = document.querySelector(".hero"), raf = 0, mx = 0, my = 0;
-    hero.addEventListener("pointermove", function(ev){
-      var r = hero.getBoundingClientRect();
-      mx = (ev.clientX - r.left) / r.width * 2 - 1;
-      my = (ev.clientY - r.top) / r.height * 2 - 1;
-      if (!raf) raf = requestAnimationFrame(function(){ raf = 0; stage.style.setProperty("--mx", mx.toFixed(3)); stage.style.setProperty("--my", my.toFixed(3)); });
-    });
-    hero.addEventListener("pointerleave", function(){ stage.style.setProperty("--mx", 0); stage.style.setProperty("--my", 0); });
+    document.querySelectorAll(".rise, .ent").forEach(function (el) { el.classList.add("in"); });
   }
 })();
 </script>

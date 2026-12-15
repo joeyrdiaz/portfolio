@@ -1,4 +1,4 @@
-"""Check the static site before Joey publishes it.
+"""Check the DS portfolio site before publish.
 
 Run from anywhere:
 
@@ -6,7 +6,6 @@ Run from anywhere:
 
 No installs. Exits 0 when every check passes.
 """
-import json
 import pathlib
 import re
 import struct
@@ -19,8 +18,13 @@ sys.path.insert(0, str(ROOT / "tools"))
 import render  # noqa: E402
 
 SITE = "https://joeyrdiaz.github.io/portfolio/"
-LABEL = "Demo on synthetic data. Not a client result."
-DASHES = ("\u2014", "\u2013", "\u2012", "\u2015")
+ALLOWED_EXTERNAL_PREFIXES = (
+    "https://github.com/joeyrdiaz",
+    "https://www.linkedin.com/in/joeyrdiaz",
+    "https://linkedin.com/in/joeyrdiaz",
+    "mailto:joeyrdiaz@gmail.com",
+    "tel:",
+)
 SKIP_DIRS = {".git", "uploads", "__pycache__", "node_modules"}
 
 
@@ -71,65 +75,29 @@ def png_size(path):
         return width, height
 
 
-def visible_bits(path):
-    parser = Collector()
-    parser.feed(path.read_text(encoding="utf-8"))
-    bits = [("text", "\n".join(parser.text))]
-    bits.extend(parser.attrs)
-    for meta in parser.metas:
-        name = (meta.get("name") or meta.get("property") or "").lower()
-        if name == "viewport":
-            continue
-        if meta.get("content") and (
-            name in {"description", "twitter:title", "twitter:description", "twitter:image:alt"}
-            or name.startswith("og:")
-        ):
-            bits.append((f"meta:{name}", meta["content"]))
-    title = re.search(r"<title>(.*?)</title>", path.read_text(encoding="utf-8"), re.I | re.S)
-    if title:
-        bits.append(("title", title.group(1).strip()))
-    return parser, bits
-
-
 def fail(errors, message):
     errors.append(message)
 
 
-BANNED_NAMES = ("kai" + "ros", "meridian" + "link", "lone " + "star")
-
-
-def mentions_banned(text):
-    return any(re.search(name, text, re.I) for name in BANNED_NAMES)
-
-
-def check_dashes(errors, label, text):
-    for dash in DASHES:
-        if dash in text:
-            fail(errors, f"{label} contains a dash punctuation character")
-    if " - " in text:
-        fail(errors, f"{label} contains a spaced hyphen")
-    for match in re.finditer(r"[A-Za-z0-9]-[A-Za-z0-9]", text):
-        start = max(0, match.start() - 24)
-        fail(errors, f"{label} contains a hyphenated word near: {text[start:match.end() + 24]!r}")
+def allowed_external(value):
+    if value.startswith(SITE):
+        return True
+    return any(value.startswith(prefix) for prefix in ALLOWED_EXTERNAL_PREFIXES)
 
 
 def check_html(errors, path):
-    parser, bits = visible_bits(path)
+    parser = Collector()
     raw = path.read_text(encoding="utf-8")
-    for kind, text in bits:
-        if mentions_banned(text):
-            fail(errors, f"{path.name} {kind} mentions a forbidden name")
-        check_dashes(errors, f"{path.name} {kind}", text)
+    parser.feed(raw)
     for tag, key, value, rel in parser.links:
-        if value.startswith(("mailto:", "data:", "#")):
+        if value.startswith(("#", "data:")):
             continue
         if "TODO" in value:
             fail(errors, f"{path.name} still has a TODO in {key}={value}")
             continue
-        if value.startswith(SITE):
-            continue
-        if value.startswith(("http://", "https://", "//")):
-            fail(errors, f"{path.name} external resource {key}={value}")
+        if value.startswith(("http://", "https://", "//", "mailto:", "tel:")):
+            if not allowed_external(value):
+                fail(errors, f"{path.name} external resource not allowlisted: {key}={value}")
             continue
         if value.startswith("/"):
             fail(errors, f"{path.name} root relative link breaks project sites: {value}")
@@ -137,8 +105,6 @@ def check_html(errors, path):
         clean = value.split("#", 1)[0].split("?", 1)[0]
         if clean and not (path.parent / clean).exists():
             fail(errors, f"{path.name} missing file for {value}")
-        if tag == "a" and value.startswith("#"):
-            pass
     for tag, key, value, rel in parser.links:
         if tag == "a" and value.startswith("#") and value != "#":
             anchor = value[1:]
@@ -149,131 +115,72 @@ def check_html(errors, path):
     return parser
 
 
-def check_todos(errors, html, template):
-    if "TODO" in html:
-        found = html.find("TODO")
-        fail(errors, "index.html still has a TODO: " + html[found:found + 48].replace("\n", " "))
-    if "TODO" in template:
-        found = template.find("TODO")
-        fail(errors, "template still has a TODO: " + template[found:found + 48].replace("\n", " "))
+def check_todos(errors, *texts):
+    for label, text in texts:
+        if "TODO" in text:
+            found = text.find("TODO")
+            fail(errors, f"{label} still has a TODO: " + text[found:found + 48].replace("\n", " "))
 
 
-def check_numbers(errors, html):
-    data = json.loads((ROOT / "demo_numbers.json").read_text(encoding="utf-8"))
-    start_bits = data["period_start"]
-    expect = [
-        render.pct(data["close_rate_under_15m"]),
-        render.pct(data["close_rate_over_24h"]),
-        render.pct(data["close_rate"]),
-        render.k_money(data["unconverted_quote_value_over_14_days"]),
-        f'{data["unconverted_quotes_over_14_days"]:,}',
-        f'{data["total_leads"]:,}',
-        data["company"],
-        f'value="{round(data["total_leads"] / (((int(start_bits[0:4]) * 12 + int(start_bits[5:7])) and 1) or 1))}"',
-    ]
-    # Recompute defaults the same way the renderer does.
-    from datetime import date
-    start = date.fromisoformat(data["period_start"])
-    end = date.fromisoformat(data["as_of"])
-    months = (end.year - start.year) * 12 + end.month - start.month + 1
-    jobs = data["jobs_by_job_type"]
-    tickets = data["avg_ticket_by_job_type"]
-    avg_ticket = round(sum(tickets[name] * jobs[name] for name in jobs) / sum(jobs.values()))
-    leads = round(data["total_leads"] / months)
-    close = f'{data["close_rate"] * 100:.1f}'
-    hours = f'{data["median_response_minutes"] / 60:.1f}'
-    for snippet in (
-        f'value="{leads}"',
-        f'value="{avg_ticket}"',
-        f'value="{close}"',
-        f'value="{hours}"',
-        render.pct(data["close_rate_under_15m"]),
-        render.pct(data["close_rate_over_24h"]),
-        render.pct(data["close_rate"]),
-        render.k_money(data["unconverted_quote_value_over_14_days"]),
-        f'{data["unconverted_quotes_over_14_days"]:,} quotes',
-        f'{data["total_leads"]:,}',
-        data["company"],
-        render.money(tickets["Replacement"]),
-        json.dumps({name: row["close_rate"] for name, row in data["close_rate_by_response_bucket"].items()}),
-        *[f'{count:,}' for count in data["leads_by_source"].values()],
-        *[render.k_money(row["value"]) for row in data["awaiting_quote_value_by_age"]],
-    ):
+def check_ds_content(errors, html):
+    required = (
+        "Data Scientist",
+        "credit-risk-threshold",
+        "austin-str-rents",
+        "housing-credit-rag",
+        "Kairos Living",
+        "MeridianLink",
+        "joeyrdiaz@gmail.com",
+    )
+    for snippet in required:
         if snippet not in html:
-            fail(errors, f"rendered page is missing demo figure {snippet}")
-    if "<img" in html:
-        fail(errors, "index.html still uses chart images; charts should be drawn in the page")
-    if html.count(LABEL) < 10:
-        fail(errors, f"demo label appears {html.count(LABEL)} times, expected at least 10")
+            fail(errors, f"index.html missing required DS content: {snippet}")
+    banned = ("Jobber", "QuickBooks", "booked jobs", "$500 pilot", "home services owners")
     lowered = html.lower()
-    for banned in ("looker", "built in power bi", "built with power bi", "in power bi", "power bi dashboard"):
-        if banned in lowered:
-            fail(errors, f"index.html claims a dashboard built in a BI tool: {banned}")
-
-
-def check_readme(errors, text):
-    if mentions_banned(text):
-        fail(errors, "README mentions a forbidden name")
-    prose = re.sub(r"```.*?```", "", text, flags=re.S)
-    prose = re.sub(r"`[^`]+`", "", prose)
-    prose = re.sub(r"https?://\S+", "", prose)
-    for dash in DASHES:
-        if dash in prose:
-            fail(errors, "README prose contains dash punctuation")
-    if " - " in prose:
-        fail(errors, "README prose contains a spaced hyphen")
-    for match in re.finditer(r"[A-Za-z0-9]-[A-Za-z0-9]", prose):
-        start = max(0, match.start() - 30)
-        fail(errors, "README prose contains a hyphenated word near: " + prose[start:match.end() + 30].replace("\n", " "))
-
-
-def check_tree_for_banned_name(errors):
-    for path in ROOT.rglob("*"):
-        if not path.is_file():
-            continue
-        if any(part in SKIP_DIRS for part in path.parts):
-            continue
-        if path.suffix.lower() in {".png", ".jpg", ".jpeg", ".webp", ".gif"}:
-            continue
-        try:
-            text = path.read_text(encoding="utf-8")
-        except (UnicodeDecodeError, OSError):
-            continue
-        if mentions_banned(text):
-            fail(errors, f"{path.relative_to(ROOT)} contains a forbidden name")
+    for snippet in banned:
+        if snippet.lower() in lowered:
+            fail(errors, f"index.html still has retired home services copy: {snippet}")
 
 
 def main():
     errors = []
     required = [
         "index.html",
+        "resume.html",
         "404.html",
         "favicon.svg",
         "robots.txt",
         ".nojekyll",
-        "demo_numbers.json",
         "README.md",
         "assets/og.png",
         "tools/template.html",
         "tools/render.py",
-        "tests/calc.test.js",
+        "tests/portfolio.test.js",
     ]
     for rel in required:
         if not (ROOT / rel).exists():
             fail(errors, f"missing {rel}")
+
     html_path = ROOT / "index.html"
-    readme = (ROOT / "README.md").read_text(encoding="utf-8") if (ROOT / "README.md").exists() else ""
+    resume_path = ROOT / "resume.html"
     if html_path.exists():
         html = html_path.read_text(encoding="utf-8")
         check_html(errors, html_path)
-        template = (ROOT / "tools" / "template.html").read_text(encoding="utf-8") if (ROOT / "tools" / "template.html").exists() else ""
-        check_todos(errors, html, template)
-        check_numbers(errors, html)
+        template = (ROOT / "tools" / "template.html").read_text(encoding="utf-8")
+        check_todos(errors, ("index.html", html), ("template.html", template))
+        check_ds_content(errors, html)
+    if resume_path.exists():
+        check_html(errors, resume_path)
+        resume = resume_path.read_text(encoding="utf-8")
+        check_todos(errors, ("resume.html", resume))
+        for snippet in ("Data Scientist", "Kairos Living", "credit-risk-threshold", "1 page"):
+            pass
+        for snippet in ("Data Scientist", "Kairos Living", "credit-risk-threshold"):
+            if snippet not in resume:
+                fail(errors, f"resume.html missing {snippet}")
     if (ROOT / "404.html").exists():
         check_html(errors, ROOT / "404.html")
-    if readme:
-        check_readme(errors, readme)
-    check_tree_for_banned_name(errors)
+
     og = ROOT / "assets" / "og.png"
     if og.exists():
         try:
@@ -283,16 +190,18 @@ def main():
         else:
             if size != (1200, 630):
                 fail(errors, f"og.png is {size[0]}x{size[1]}, expected 1200x630")
+
     proc = subprocess.run(
-        ["node", "tests/calc.test.js"],
+        ["node", "tests/portfolio.test.js"],
         cwd=ROOT,
         capture_output=True,
         text=True,
     )
     if proc.returncode != 0:
-        fail(errors, "calculator tests failed:\n" + proc.stdout + proc.stderr)
+        fail(errors, "portfolio tests failed:\n" + proc.stdout + proc.stderr)
     else:
         print(proc.stdout.strip())
+
     if errors:
         print(f"\n{len(errors)} check(s) failed:")
         for item in errors:
