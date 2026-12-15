@@ -9,11 +9,11 @@
 <meta name="robots" content="index, follow">
 <style>
 @font-face {
-  font-family: "Fraunces";
+  font-family: "Newsreader";
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url("assets/fonts/fraunces-700.ttf") format("truetype");
+  src: url("assets/fonts/newsreader-700.ttf") format("truetype");
 }
 @font-face {
   font-family: "Source Sans 3";
@@ -36,57 +36,71 @@
   font-display: swap;
   src: url("assets/fonts/source-sans-700.ttf") format("truetype");
 }
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("assets/fonts/jbmono-500.ttf") format("truetype");
+}
 :root {
-  --fg: #15202B;
-  --muted: #5A6B7B;
-  --line: #C9D5E2;
-  --accent: #0D7377;
-  --display: "Fraunces", Georgia, serif;
+  --ink: #101A16;
+  --muted: #5B6A61;
+  --line: #B7C2B9;
+  --accent: #5FA83A;
+  --accent-ink: #2F6B1C;
+  --bg: #F7F8F5;
+  --display: "Newsreader", Georgia, serif;
   --sans: "Source Sans 3", "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
 }
 * { box-sizing: border-box; }
 body {
   margin: 0;
-  color: var(--fg);
-  font: 10.4pt/1.35 var(--sans);
-  background: #fff;
+  color: var(--ink);
+  font: 10.3pt/1.35 var(--sans);
+  background: var(--bg);
 }
 .page {
   max-width: 8.5in;
   margin: 0 auto;
-  padding: 0.5in 0.62in;
+  padding: 0.48in 0.58in;
+  background: #fff;
+  border-left: 4px solid var(--accent);
 }
 .site-nav {
   display: flex;
   gap: 14px;
-  margin: 0 0 14px;
-  font-size: 10pt;
+  margin: 0 0 12px;
+  font-family: var(--mono);
+  font-size: 9.5pt;
 }
-.site-nav a { color: var(--accent); text-decoration: none; font-weight: 600; }
+.site-nav a { color: var(--accent-ink); text-decoration: none; font-weight: 500; }
 h1 {
   margin: 0;
-  font: 700 24pt/1.02 var(--display);
+  font: 700 23pt/1.02 var(--display);
   letter-spacing: -0.03em;
 }
 .headline {
-  margin: 5px 0 7px;
-  font: 700 11pt/1.2 var(--sans);
-  color: var(--accent);
+  margin: 4px 0 6px;
+  font: 500 9.5pt/1.2 var(--mono);
+  color: var(--accent-ink);
+  letter-spacing: 0.02em;
 }
 .contact {
-  margin: 0 0 12px;
+  margin: 0 0 11px;
   color: var(--muted);
-  font-size: 9.3pt;
+  font-size: 9.1pt;
 }
 .contact a { color: inherit; text-decoration: none; }
 h2 {
   margin: 11px 0 5px;
   padding-bottom: 3px;
-  border-bottom: 1.5px solid var(--accent);
-  font: 700 9pt/1.2 var(--sans);
-  letter-spacing: 0.07em;
+  border-bottom: 1px solid var(--line);
+  font: 500 8.4pt/1.2 var(--mono);
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 p { margin: 0 0 7px; }
 .summary { max-width: 98ch; }
@@ -107,18 +121,23 @@ p { margin: 0 0 7px; }
   justify-content: space-between;
   gap: 2px 14px;
   color: var(--muted);
-  font-size: 9.3pt;
+  font-size: 9.1pt;
   margin-bottom: 2px;
+}
+.job-sub span:last-child {
+  font-family: var(--mono);
+  font-size: 8.6pt;
 }
 ul { margin: 2px 0 0; padding-left: 1.05em; }
 li { margin: 0 0 2px; }
 .edu .job-head { font-weight: 700; }
 @media print {
+  body { background: #fff; }
   .site-nav { display: none; }
-  .page { padding: 0.4in 0.5in; }
+  .page { padding: 0.38in 0.48in; border-left-width: 3px; }
   a { color: inherit; text-decoration: none; }
 }
-@page { margin: 0.4in; size: letter; }
+@page { margin: 0.38in; size: letter; }
 </style>
 </head>
 <body>
@@ -129,7 +148,7 @@ li { margin: 0 0 2px; }
     </nav>
 
     <h1>Joey Diaz</h1>
-    <p class="headline">Data Scientist | Predictive Modeling and Applied AI</p>
+    <p class="headline">Data Scientist · Predictive Modeling · Applied AI</p>
     <p class="contact">
       Austin, TX ·
       <a href="tel:+19512396095">+1 951 239 6095</a> ·

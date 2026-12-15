@@ -2,19 +2,15 @@
 
 Live site: https://joeyrdiaz.github.io/portfolio/
 
-A quiet, professional Data Scientist portfolio for Joey Diaz in Austin TX. It features three public proof projects and a one page resume at `resume.html`.
+A research style Data Scientist portfolio for Joey Diaz in Austin TX. Sage paper ground, Newsreader + Source Sans + JetBrains Mono, project map animation, and SVG charts for each case study. Resume at `resume.html` uses the same system.
 
-The site is static HTML with local fonts in `assets/fonts/`. No framework, no trackers, no third party network calls for styling. Outbound links go only to Joey’s GitHub, LinkedIn, and email.
-
-Light theme is the primary design: cool paper background, teal accent, warm secondary wash. Dark mode uses slate navy rather than pure black.
+Static HTML. Local fonts in `assets/fonts/`. No framework. No trackers.
 
 ## Preview
 
 ```
 python3 -m http.server 43123
 ```
-
-Open `http://127.0.0.1:43123`.
 
 ## Commands
 
@@ -24,7 +20,7 @@ node tests/portfolio.test.js
 python3 tools/check_deploy.py
 ```
 
-Edit copy in `tools/template.html`, then run the renderer.
+Edit `tools/template.html`, then render.
 
 ## Featured projects
 
