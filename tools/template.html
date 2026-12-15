@@ -1062,7 +1062,9 @@ footer a:hover { color: var(--ink); }
   if (reduce) {
     sortClusters();
   } else {
-    setTimeout(sortClusters, 500);
+    requestAnimationFrame(function () {
+      setTimeout(sortClusters, 180);
+    });
   }
 })();
 </script>
