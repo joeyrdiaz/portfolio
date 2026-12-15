@@ -7,45 +7,103 @@
 <meta name="description" content="That page is not on this site.">
 <meta name="robots" content="noindex">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0e1013" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F3F6F9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121A24" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <style>
-:root { --bg:#ffffff; --fg:#111316; --muted:#50575f; --line:#e3e6ea; --accent:#c2410c; --btn-bg:#111316; --btn-fg:#ffffff; }
+:root {
+  --bg: #F3F6F9;
+  --fg: #15202B;
+  --muted: #5A6B7B;
+  --line: #C9D5E2;
+  --accent: #0D7377;
+  --btn-bg: #0D7377;
+  --btn-fg: #ffffff;
+}
 @media (prefers-color-scheme: dark) {
-  :root { --bg:#0e1013; --fg:#eceef1; --muted:#a1a8b2; --line:#22262c; --accent:#f07a3e; --btn-bg:#eceef1; --btn-fg:#0e1013; }
+  :root {
+    --bg: #121A24;
+    --fg: #E8EEF4;
+    --muted: #9AABBC;
+    --line: #2A3A4D;
+    --accent: #3DB8B8;
+    --btn-bg: #3DB8B8;
+    --btn-fg: #102027;
+  }
 }
 * { box-sizing: border-box; }
-body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: var(--bg); color: var(--fg); font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; font-size: 18px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
-:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(900px 420px at 12% -10%, rgba(13, 115, 119, 0.12), transparent 55%),
+    var(--bg);
+  color: var(--fg);
+  font-family: "Source Sans 3", "Segoe UI", sans-serif;
+  font-size: 18px;
+  line-height: 1.55;
+}
 .wrap { width: min(1120px, calc(100% - 32px)); margin: 0 auto; }
-header .wrap { display: flex; align-items: center; min-height: 68px; }
-.brand { display: inline-flex; align-items: center; min-height: 44px; color: var(--fg); text-decoration: none; font-weight: 700; font-size: 18px; letter-spacing: -0.01em; }
+header .wrap { display: flex; align-items: center; min-height: 72px; }
+.brand {
+  color: var(--fg);
+  text-decoration: none;
+  font-family: Georgia, serif;
+  font-weight: 700;
+  font-size: 22px;
+  letter-spacing: -0.03em;
+}
+.brand span { color: var(--accent); }
 main { flex: 1; display: flex; align-items: center; padding: 72px 0; }
-.code { margin: 0; color: var(--accent); font-weight: 650; font-size: 17px; }
-h1 { font-size: clamp(40px, 7vw, 72px); line-height: 1.02; letter-spacing: -0.045em; margin: 12px 0 16px; max-width: 12ch; }
-p { color: var(--muted); font-size: 18px; max-width: 44ch; }
-.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; margin-top: 16px; padding: 12px 22px; border-radius: 999px; background: var(--btn-bg); color: var(--btn-fg); font-weight: 650; font-size: 17px; text-decoration: none; transition: transform 0.2s ease; }
-.btn:hover { transform: translateY(-2px); }
-footer { border-top: 1px solid var(--line); color: var(--muted); padding: 24px 0; font-size: 17px; }
-footer p { margin: 0; font-size: 17px; }
-@media (prefers-reduced-motion: reduce) { .btn { transition: none; } .btn:hover { transform: none; } }
+.code { margin: 0; color: var(--accent); font-weight: 700; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; }
+h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(40px, 7vw, 68px);
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  margin: 12px 0 16px;
+  max-width: 12ch;
+}
+p { color: var(--muted); font-size: 18px; max-width: 40ch; }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  margin-top: 18px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font-weight: 700;
+  font-size: 15px;
+  text-decoration: none;
+}
+footer {
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  padding: 24px 0;
+  font-size: 14px;
+}
+footer p { margin: 0; font-size: 14px; }
 </style>
 </head>
 <body>
 <header>
-  <div class="wrap"><a class="brand" href="index.html">Joey Diaz</a></div>
+  <div class="wrap"><a class="brand" href="index.html">Joey <span>Diaz</span></a></div>
 </header>
 <main>
   <div class="wrap">
     <p class="code">Page not found</p>
     <h1>This page is not here.</h1>
-    <p>The address does not match a page on this site. The demos, the calculator and the pilot details are all on the home page.</p>
+    <p>The address does not match anything on this site. Selected work and the resume are on the home page.</p>
     <a class="btn" href="index.html">Back to the home page</a>
   </div>
 </main>
 <footer>
-  <div class="wrap"><p>Home services data and automation, Austin TX.</p></div>
+  <div class="wrap"><p>Joey Diaz · Data Scientist · Austin TX</p></div>
 </footer>
 </body>
 </html>
